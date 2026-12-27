@@ -3,10 +3,12 @@ import api from "../constants/api";
 import { createAuthContext } from "../constants/AuthContext";
 import toast from "react-hot-toast";
 import UpdateTodo from "./UpdateTodo";
+import TodoModal from "./TodoModal";
 
 const OneTodo = ({ todo, setTodos }) => {
   let { userData } = useContext(createAuthContext);
   let [openEdit, setOpenEdit] = useState(false);
+  let [openDetails, setOpenDetails] = useState(false);
   let [loading, setLoading] = useState(false);
   let [loadDel, setLoadDel] = useState(false);
 
@@ -62,7 +64,7 @@ const OneTodo = ({ todo, setTodos }) => {
       ) : (
         <div className="border-b border-slate-200 dark:border-slate-800 pb-3">
           <div className="flex items-start justify-between">
-            <div className="flex items-start gap-2 flex-1">
+            <div className="flex items-start gap-2 flex-1 min-w-0">
               <input
                 onChange={handleChange}
                 disabled={loading}
@@ -70,9 +72,22 @@ const OneTodo = ({ todo, setTodos }) => {
                 type="checkbox"
                 checked={todo?.done}
               />
-              <div>
-                <h3>{todo?.title}</h3>
-                <p className="text-sm max-w-90 md:max-w-120 lg:max-w-fit line-clamp-1 sm:line-clamp-none text-gray-400 dark:text-slate-400">
+              <div
+                role="button"
+                tabIndex={0}
+                onClick={() => setOpenDetails(true)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setOpenDetails(true);
+                  }
+                }}
+                title="اضغط لعرض التفاصيل كاملة"
+                className="flex-1 min-w-0 cursor-pointer group">
+                <h3 className="group-hover:text-primary dark:group-hover:text-indigo-400 transition">
+                  {todo?.title}
+                </h3>
+                <p className="text-sm max-w-90 md:max-w-120 lg:max-w-fit line-clamp-1  text-gray-400 dark:text-slate-400">
                   {todo?.notes}
                 </p>
                 <p className="text-xs text-primary dark:text-indigo-400 flex items-center gap-1">
@@ -129,6 +144,20 @@ const OneTodo = ({ todo, setTodos }) => {
             </div>
           </div>
         </div>
+      )}
+      {openDetails && (
+        <TodoModal
+          todo={todo}
+          onClose={() => setOpenDetails(false)}
+          onEdit={() => {
+            setOpenDetails(false);
+            setOpenEdit(true);
+          }}
+          onDelete={handleDel}
+          onToggleDone={handleChange}
+          loading={loading}
+          loadDel={loadDel}
+        />
       )}
     </>
   );
