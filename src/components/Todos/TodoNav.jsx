@@ -20,9 +20,9 @@ const TodoNav = () => {
             <g
               fill="none"
               stroke="currentColor"
-              stroke-linecap="round"
-              stroke-width="1.5">
-              <path stroke-linejoin="round" d="M14 12L9 17L5 13" />
+              strokeLinecap="round"
+              strokeWidth="1.5">
+              <path strokeLinejoin="round" d="M14 12L9 17L5 13" />
               <path d="M16.5 9.5L19 7" />
             </g>
           </svg>

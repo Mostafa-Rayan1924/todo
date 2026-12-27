@@ -40,7 +40,8 @@ const TodosPage = () => {
         <TodoNav />
         <TodoAdd setTodos={setTodos} />
         <TodoBody
-          todos={filteredTodos}
+          todos={todos}
+          visibleTodos={filteredTodos}
           setFilter={setFilter}
           filter={filter}
           loading={loading}

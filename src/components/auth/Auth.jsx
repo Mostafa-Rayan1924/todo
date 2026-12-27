@@ -36,9 +36,9 @@ const Auth = () => {
               <g
                 fill="none"
                 stroke="currentColor"
-                stroke-linecap="round"
-                stroke-width="1.5">
-                <path stroke-linejoin="round" d="M14 12L9 17L5 13" />
+                strokeLinecap="round"
+                strokeWidth="1.5">
+                <path strokeLinejoin="round" d="M14 12L9 17L5 13" />
                 <path d="M16.5 9.5L19 7" />
               </g>
             </svg>
@@ -58,14 +58,14 @@ const Auth = () => {
             <div
               className="space-y-1
           ">
-              <label for="login-email">الإيميل</label>
+              <label htmlFor="login-email">الإيميل</label>
               <input
                 className="w-full bg-[#fbfbfe] dark:bg-slate-800 rounded-lg px-5 py-2.5
                border outline-none border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
                 name="email"
                 onChange={handleChange}
                 type="email"
-                autocomplete="email"
+                autoComplete="email"
                 placeholder="ادخل الايميل"
                 required=""
               />
@@ -73,12 +73,14 @@ const Auth = () => {
             <div
               className="space-y-1
           ">
-              <label for="login-pass">كلمة السر</label>
+              <label htmlFor="login-pass">كلمة السر</label>
               <input
                 onChange={handleChange}
                 className="w-full bg-[#fbfbfe] dark:bg-slate-800 rounded-lg px-5 py-2.5
                border outline-none border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
                 name="password"
+                type="password"
+                autoComplete="current-password"
                 placeholder="ادخل كلمة السر"
                 required=""
               />
