@@ -9,7 +9,7 @@ const UpdateTodo = ({ todo, setTodos, setOpenEdit }) => {
 
   const [formData, setFormData] = useState({
     title: todo.title,
-    notes: todo.notes,
+    notes: todo.notes ?? "",
   });
 
   const handleEdit = async (e) => {
@@ -20,7 +20,7 @@ const UpdateTodo = ({ todo, setTodos, setOpenEdit }) => {
       return;
     }
 
-    if (formData.title === todo.title && formData.notes === todo.notes) {
+    if (formData.title === todo.title && formData.notes === (todo.notes ?? "")) {
       setOpenEdit(false);
       return;
     }

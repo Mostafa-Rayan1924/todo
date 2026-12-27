@@ -1,7 +1,7 @@
 import Filters from "./Filters";
 import OneTodo from "./OneTodo";
 
-const TodoBody = ({ todos, loading, setFilter, setTodos, filter }) => {
+const TodoBody = ({ todos, visibleTodos, loading, setFilter, setTodos, filter }) => {
   return (
     <div
       className="space-y-2
@@ -13,9 +13,9 @@ const TodoBody = ({ todos, loading, setFilter, setTodos, filter }) => {
           <p className="text-center text-gray-500 dark:text-slate-400">
             جارٍ التحميل...
           </p>
-        ) : todos?.length > 0 ? (
-          todos?.map((todo) => (
-            <OneTodo key={todo._id} todo={todo} setTodos={setTodos} />
+        ) : visibleTodos?.length > 0 ? (
+          visibleTodos?.map((todo) => (
+            <OneTodo key={todo.id} todo={todo} setTodos={setTodos} />
           ))
         ) : (
           <p className="text-center text-gray-500 dark:text-slate-400">

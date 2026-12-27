@@ -24,9 +24,9 @@ const TodoAdd = ({ setTodos }) => {
         },
       });
       if (res.status !== 201) {
-        throw new Error(error.response?.data?.error || "حدث خطأ ما");
+        throw new Error(res.data?.error || "حدث خطأ ما");
       }
-      setTodos((prev) => [...prev, res.data]);
+      setTodos((prev) => [res.data, ...prev]);
       setNewTodo({
         title: "",
         notes: "",
